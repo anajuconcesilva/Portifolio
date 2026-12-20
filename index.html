@@ -3,159 +3,379 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ana Júlia C.S</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Ana Júlia Silva · Dados & Software</title>
+  <meta name="description" content="Portfólio de Ana Júlia Conceição Silva: estagiária de dados (Power BI, Python, machine learning e bancos de dados) e graduanda em Engenharia de Software." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Estilos: um arquivo por responsabilidade -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/skills.css" />
+  <link rel="stylesheet" href="css/data.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/languages.css" />
+  <link rel="stylesheet" href="css/wall.css" />
+  <link rel="stylesheet" href="css/contact.css" />
 </head>
 <body>
+
+  <!-- Camadas de fundo e cursor -->
+  <canvas id="threads" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Renda decorativa (SVG reutilizável) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="lace" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30 6c6 8 6 16 0 24-6-8-6-16 0-24zM30 30c8 6 16 6 24 0-8-6-16-6-24 0zM30 30c-8 6-16 6-24 0 8-6 16-6 24 0zM30 30c6 8 6 16 0 24-6-8-6-16 0-24z"
+              fill="none" stroke="currentColor" stroke-width="1" />
+        <circle cx="30" cy="30" r="2.5" fill="currentColor" />
+      </pattern>
+    </defs>
+  </svg>
 
   <header class="header">
     <a href="#home" class="logo">Ana Júlia <span>Silva</span></a>
     <i class="bx bx-menu" id="menu-icon"></i>
     <nav class="navbar">
-      <a href="#me" class="active">Início</a>
-      <a href="#lang">Sobre Mim</a>
-      <a href="#education">Formação</a>
+      <a href="#home" class="active">Início</a>
+      <a href="#about">Sobre</a>
+      <a href="#experience">Experiência</a>
       <a href="#skills">Habilidades</a>
-      <a href="#lang">Idiomas</a>
-      <a href="#project">Projetos</a>
+      <a href="#data">Dados</a>
+      <a href="#projects">Projetos</a>
+      <a href="#education">Formação</a>
+      <a href="#wall">Mural</a>
+      <a href="#contact">Contato</a>
     </nav>
+    <div class="scroll-progress"></div>
   </header>
 
-  <section class="home" id="home">
-    <div class="home-content">
-      <h1>Olá, me chamo <span>Ana Júlia</span></h1>
-      <h3 class="text-animation">
-        Sou <span class="texto texto1">Técnica em Informática</span>
-        <span class="texto texto2">Graduanda em Eng. Software</span>
-      </h3>
+  <main>
+    <!-- Cada seção está em um partial separado no JS? Não: mantemos tudo estático e simples. -->
 
+    <section class="home" id="home">
+      <div class="home-content">
+        <p class="eyebrow reveal">&gt; hello_world()</p>
+        <h1 class="reveal">Olá, me chamo <span class="accent">Ana Júlia</span></h1>
+        <h3 class="typing reveal">
+          Eu sou <span id="typed"></span><span class="caret"></span>
+        </h3>
+        <p class="lead reveal">
+          Atuo com <strong>análise de dados, machine learning e bancos de dados</strong>
+          na Simple Dealers e curso <strong>Engenharia de Software</strong> na PUC-Campinas.
+          Meu foco é transformar dados em decisões e ideias em software confiável.
+        </p>
 
-      <div class="social-icons">
-        <a href="https://www.linkedin.com/in/ana-conceicao-silva2007/" target="_blank"><i class='bx bxl-linkedin'></i></a>
-        <a href="https://github.com/anajuconcesilva" target="_blank"><i class='bx bxl-github'></i></a>
-        <a href="https://www.instagram.com/ana.ju.cs/" target="_blank"><i class='bx bxl-instagram-alt'></i></a>
-        <a href="mailto:anajuliaconcesilva@gmail.com?subject=Contato%20Portfólio" target="_blank"><i class='bx bxl-google'></i></a>
+        <div class="social-icons reveal">
+          <a href="https://www.linkedin.com/in/ana-conceicao-silva2007/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+          <a href="https://github.com/anajuconcesilva" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+          <a href="https://www.instagram.com/ana.ju.cs/" target="_blank" rel="noopener" aria-label="Instagram"><i class='bx bxl-instagram-alt'></i></a>
+          <a href="mailto:anajuliaconcesilva@gmail.com?subject=Contato%20Portf%C3%B3lio" aria-label="E-mail"><i class='bx bxl-gmail'></i></a>
+        </div>
+
+        <div class="hero-actions reveal">
+          <a href="#contact" class="btn btn-primary magnetic">Contatar</a>
+          <a href="#wall" class="btn btn-ghost magnetic">Deixe um recado ✎</a>
+        </div>
       </div>
 
-      <a href="#contact" class="bnt">Contatar</a>
-    </div>
-
-    <div class="home-img">
-      <img src="WhatsApp Image 2025-07-28 at 6.49.25 PM.jpeg" alt="Foto de Ana Júlia">
-    </div>
-  </section>
-
-  <!--Formação section-->
-<section class="formacao" id="education">
-  <h2 class="heading titulo-personalizado">Formação</h2>
-  <div class="formacao-container">
-    
-    <div class="formacao-box">
-      <i class='bx bxs-book-open'></i>
-      <h3>Engenharia de Software</h3>
-      <p class="sub">(em formação) 2025-2028<br><strong>PUC-Campinas</strong></p>
-      <p>Graduação com ênfase em engenharia de requisitos, desenvolvimento ágil, testes e arquitetura de software.</p>
-      <a href="#" class="btn">Ver mais</a>
-    </div>
-
-    <div class="formacao-box">
-      <i class='bx bxs-graduation'></i>
-      <h3>Técnica em Informática</h3>
-      <p class="sub">2023-2024<br><strong>SENAC Campinas</strong></p>
-      <p>Curso técnico com foco em programação, redes, sistemas operacionais e desenvolvimento de sistemas web.</p>
-      <a href="#" class="btn">Ver mais</a>
-    </div>
-
-    <div class="formacao-box">
-      <i class='bx bx-code-block'></i>
-      <h3>Assistente de Desenvolvimento<br>de Aplicativos Computacionais</h3>
-      <p class="sub">2024<br><strong>SENAC Campinas</strong></p>
-      <p>Capacitação prática no desenvolvimento de aplicativos, interfaces gráficas e lógica de programação.</p>
-      <a href="#" class="btn">Ver mais</a>
-    </div>
-
-    <div class="formacao-box">
-      <i class='bx bx-network-chart'></i>
-      <h3>Assistente de Operação<br>de Redes de Computadores</h3>
-      <p class="sub">2023<br><strong>SENAC Campinas</strong></p>
-      <p>Conhecimentos em estrutura e funcionamento de redes, manutenção e protocolos de comunicação.</p>
-      <a href="#" class="btn">Ver mais</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- Habilidades section -->
-<section class="habilidades" id="skills">
-  <h2 class="titulo-personalizado">Habilidades</h2>
-  <div class="skills-container">
-    <div class="skill-box">
-      <i class='bx bxl-html5'></i>
-      <h3>HTML</h3>
-    </div>
-    <div class="skill-box">
-      <i class='bx bxl-css3'></i>
-      <h3>CSS</h3>
-    </div>
-    <div class="skill-box">
-      <i class='bx bxl-javascript'></i>
-      <h3>JavaScript</h3>
-    </div>
-    <div class="skill-box">
-      <i class='bx bx-code-alt'></i>
-      <h3>C / C# / C++</h3>
-    </div>
-    <div class="skill-box">
-      <i class='bx bxl-python'></i>
-      <h3>Python</h3>
-    </div>
-    <div class="skill-box">
-      <i class='bx bxs-data'></i>
-      <h3>MySQL</h3>
-    </div>
-  </div>
-</section>
-
-<!--Idiomas section-->
-<section class="idiomas" id="lang">
-  <h2 class="titulo-personalizado">Idiomas</h2>
-  <div class="idiomas-container">
-    
-    <div class="idioma-box">
-     <i class='bx bx-pencil'></i>
-      <h3>Inglês</h3>
-      <p class="nivel intermed">Intermediário</p>
-      <div class="barra">
-        <span style="width: 80%">Conversação</span>
+      <div class="home-img reveal">
+        <div class="photo-frame">
+          <svg class="lace-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" />
+            <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="0.6" />
+          </svg>
+          <img src="ana.jpeg" alt="Foto de Ana Júlia" />
+          <span class="chip chip-1">Power BI</span>
+          <span class="chip chip-2">Python</span>
+          <span class="chip chip-3">SQL</span>
+          <span class="chip chip-4">MongoDB</span>
+        </div>
       </div>
-      <div class="barra">
-        <span style="width: 75%">Escrita</span>
-      </div>
-      <div class="barra">
-        <span style="width: 85%">Leitura</span>
-      </div>
-    </div>
 
-    <div class="idioma-box">
-      <i class='bx bx-book-bookmark' ></i>
-      <h3>Português</h3>
-      <p class="nivel nativo">Nativo</p>
-      <div class="barra">
-        <span style="width: 100%">Conversação</span>
-      </div>
-      <div class="barra">
-        <span style="width: 100%">Escrita</span>
-      </div>
-      <div class="barra">
-        <span style="width: 100%">Leitura</span>
-      </div>
-    </div>
+      <a href="#about" class="scroll-hint" aria-label="Rolar">rolar <i class='bx bx-chevron-down'></i></a>
+    </section>
 
-  </div>
-</section>
+    <section class="about" id="about">
+      <h2 class="section-title reveal"><span class="accent">Sobre</span> mim</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Sou <strong>técnica em Informática</strong> e graduanda em
+            <strong>Engenharia de Software na PUC-Campinas</strong>. Atualmente sou estagiária
+            de dados na <strong>Simple Dealers</strong>, onde atuo tanto na frente analítica
+            quanto na estrutural.
+          </p>
+          <p>
+            Acompanho o ciclo completo do dado: da modelagem e manutenção dos bancos ao
+            tratamento, à criação de dashboards em Power BI e ao desenvolvimento de aplicações
+            com Python e machine learning. Em paralelo, desenvolvo projetos de software
+            (web, mobile e APIs) para ampliar minha base em engenharia.
+          </p>
+          <div class="about-tags">
+            <span>Campinas · SP</span><span>Análise de dados</span><span>Bancos de dados</span><span>Desenvolvimento de software</span>
+          </div>
+        </div>
 
+        <div class="about-stats reveal">
+          <div class="stat"><b data-count="1" data-suffix="">0</b><small>estágio em dados</small></div>
+          <div class="stat"><b data-count="4">0</b><small>formações técnicas e superior</small></div>
+          <div class="stat"><b data-count="12" data-suffix="+">0</b><small>tecnologias no dia a dia</small></div>
+          <div class="stat"><b data-count="2028">0</b><small>formatura prevista</small></div>
+        </div>
+      </div>
+    </section>
 
-  <script src="script.js"></script>
+    <section class="experience" id="experience">
+      <h2 class="section-title reveal">Experiência</h2>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <article class="job reveal">
+          <span class="dot"></span>
+          <div class="job-card tilt">
+            <header>
+              <h3>Estagiária de Dados</h3>
+              <p class="company">Simple Dealers <small>· atual</small></p>
+            </header>
+            <div class="job-cols">
+              <div>
+                <h4><i class='bx bx-bar-chart-alt-2'></i> Analítica</h4>
+                <ul>
+                  <li>Criação de dashboards e relatórios gerenciais em <b>Power BI</b></li>
+                  <li>Desenvolvimento de aplicações com <b>Python</b> e <b>machine learning</b></li>
+                </ul>
+              </div>
+              <div>
+                <h4><i class='bx bx-data'></i> Estrutural</h4>
+                <ul>
+                  <li>Criação e manutenção de <b>bancos de dados</b></li>
+                  <li>Estruturação dos dados que sustentam as análises e as aplicações</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <h2 class="section-title reveal">Habilidades</h2>
+      <div class="skills-groups">
+
+        <div class="skill-group reveal">
+          <h3>Data &amp; Analytics</h3>
+          <div class="skills-container">
+            <div class="skill-box tilt"><i class='bx bxs-bar-chart-alt-2'></i><h4>Power BI</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-python'></i><h4>Python</h4></div>
+            <div class="skill-box tilt"><i class='bx bx-brain'></i><h4>Machine Learning</h4></div>
+            <div class="skill-box tilt"><i class='bx bxs-data'></i><h4>SQL / MySQL</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-mongodb'></i><h4>MongoDB</h4></div>
+            <div class="skill-box tilt"><i class='bx bx-math'></i><h4>DAX</h4></div>
+            <div class="skill-box tilt"><i class='bx bx-transfer-alt'></i><h4>Power Query</h4></div>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>Desenvolvimento</h3>
+          <div class="skills-container">
+            <div class="skill-box tilt"><i class='bx bxl-html5'></i><h4>HTML</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-css3'></i><h4>CSS</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-javascript'></i><h4>JavaScript</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-typescript'></i><h4>TypeScript</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-nodejs'></i><h4>Node.js</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-java'></i><h4>Java</h4></div>
+            <div class="skill-box tilt"><i class='bx bx-code-alt'></i><h4>C / C# / C++</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-flutter'></i><h4>Flutter &amp; Dart</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-firebase'></i><h4>Firebase</h4></div>
+            <div class="skill-box tilt"><i class='bx bxl-git'></i><h4>Git &amp; GitHub</h4></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="data" id="data">
+      <h2 class="section-title reveal">Dados <span class="accent">em movimento</span></h2>
+      <p class="section-sub reveal">Visualizações interativas: passe o mouse sobre os elementos e alterne entre os gráficos.</p>
+
+      <div class="dash reveal">
+        <div class="dash-tabs">
+          <button class="dash-tab active" data-chart="stack">Stack</button>
+          <button class="dash-tab" data-chart="time">Evolução</button>
+          <button class="dash-tab" data-chart="split">Foco no estágio</button>
+        </div>
+        <div class="dash-body">
+          <canvas id="chart" width="720" height="320"></canvas>
+          <div class="dash-tooltip" id="chart-tip"></div>
+        </div>
+        <p class="dash-note">* Valores ilustrativos de autoavaliação.</p>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <h2 class="section-title reveal">Projetos</h2>
+      <div class="projects-grid">
+
+        <article class="project featured reveal tilt">
+          <span class="project-tag">Destaque · Mobile</span>
+          <h3>MesclaInvest</h3>
+          <p>Plataforma mobile de simulação de investimentos em startups, feita na graduação com mobile, backend, banco de dados e nuvem.</p>
+          <div class="stack"><span>Flutter</span><span>Dart</span><span>Node.js</span><span>TypeScript</span><span>Firebase</span><span>Firestore</span></div>
+          <a class="project-link" href="https://github.com/anajuconcesilva/ES-PI3-2026-T2-G08" target="_blank" rel="noopener">Ver projeto <i class='bx bx-right-arrow-alt'></i></a>
+        </article>
+
+         <article class="project featured reveal tilt">
+          <span class="project-tag">Destaque · Web</span>
+          <h3>Minha Colheita</h3>
+          <p>Plataforma web para controle de aplicação de agrotóxicos, monitoramento do período de carência (intervalo de segurança) e geração de relatórios de conformidade agrícola.</p>
+          <div class="stack"><span>HTML+CSS</span><span>JavaScript</span><span>TypeScript</span><span>MongoDB</span><span>JAVA</span></div>
+          <a class="project-link" href="https://github.com/anajuconcesilva/PI-IV-TIME10.git" target="_blank" rel="noopener">Ver projeto <i class='bx bx-right-arrow-alt'></i></a>
+        </article>
+
+        <article class="project reveal tilt">
+          <span class="project-tag">Mobile</span>
+          <h3>Audity</h3>
+          <p>App de auditorias de segurança em restaurantes (antes FireCheck), com protótipo no Figma.</p>
+          <div class="stack"><span>Flutter</span><span>Firebase</span><span>Figma</span></div>
+        </article>
+
+        <article class="project reveal tilt">
+          <span class="project-tag">Dados</span>
+          <h3>Data &amp; BI</h3>
+          <p>Tratamento, análise e visualização de dados, indicadores e dashboards em contextos acadêmicos e profissionais.</p>
+          <div class="stack"><span>Power BI</span><span>Python</span><span>DAX</span><span>SQL</span></div>
+        </article>
+
+        <article class="project reveal tilt">
+          <span class="project-tag">Web</span>
+          <h3>Web Projects</h3>
+          <p>Interfaces, lógica de programação e aplicações web desenvolvidas para praticar e experimentar.</p>
+          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <h2 class="section-title reveal">Formação</h2>
+      <div class="education-grid">
+        <div class="edu-card reveal tilt">
+          <i class='bx bxs-book-open'></i>
+          <h3>Engenharia de Software</h3>
+          <p class="sub">2025–2028 · <b>PUC-Campinas</b></p>
+          <p>Engenharia de requisitos, desenvolvimento ágil, testes e arquitetura de software.</p>
+        </div>
+        <div class="edu-card reveal tilt">
+          <i class='bx bxs-graduation'></i>
+          <h3>Técnica em Informática</h3>
+          <p class="sub">2023–2024 · <b>SENAC Campinas</b></p>
+          <p>Programação, redes, sistemas operacionais e desenvolvimento de sistemas web.</p>
+        </div>
+        <div class="edu-card reveal tilt">
+          <i class='bx bx-code-block'></i>
+          <h3>Assistente de Desenvolvimento de Aplicativos Computacionais</h3>
+          <p class="sub">2024 · <b>SENAC Campinas</b></p>
+          <p>Desenvolvimento de aplicativos, interfaces gráficas e lógica de programação.</p>
+        </div>
+        <div class="edu-card reveal tilt">
+          <i class='bx bx-network-chart'></i>
+          <h3>Assistente de Operação de Redes de Computadores</h3>
+          <p class="sub">2023 · <b>SENAC Campinas</b></p>
+          <p>Estrutura e funcionamento de redes, manutenção e protocolos de comunicação.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="languages" id="languages">
+      <h2 class="section-title reveal">Idiomas</h2>
+      <div class="lang-grid">
+        <div class="lang-card reveal tilt">
+          <h3>Inglês</h3>
+          <p class="level">Intermediário Avançado</p>
+          <div class="bar"><span data-w="80"><em>Conversação</em></span></div>
+          <div class="bar"><span data-w="100"><em>Escrita</em></span></div>
+          <div class="bar"><span data-w="100"><em>Leitura</em></span></div>
+        </div>
+        <div class="lang-card reveal tilt">
+          <h3>Alemão</h3>
+          <p class="level">Básico</p>
+          <div class="bar"><span data-w="20"><em>Conversação</em></span></div>
+          <div class="bar"><span data-w="25"><em>Escrita</em></span></div>
+          <div class="bar"><span data-w="30"><em>Leitura</em></span></div>
+        </div>
+        <div class="lang-card reveal tilt">
+          <h3>Português</h3>
+          <p class="level">Nativo</p>
+          <div class="bar"><span data-w="100"><em>Conversação</em></span></div>
+          <div class="bar"><span data-w="100"><em>Escrita</em></span></div>
+          <div class="bar"><span data-w="100"><em>Leitura</em></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall" id="wall">
+      <h2 class="section-title reveal">Mural de <span class="accent">recados</span></h2>
+      <p class="section-sub reveal">Escreva ou desenhe em um post-it e cole no mural. Os recados ficam salvos apenas no seu navegador.</p>
+
+      <div class="wall-layout reveal">
+        <div class="note-maker">
+          <div class="note-tools">
+            <button class="mode active" data-mode="draw" title="Desenhar"><i class='bx bx-pencil'></i></button>
+            <button class="mode" data-mode="erase" title="Borracha"><i class='bx bx-eraser'></i></button>
+            <button class="mode" data-mode="text" title="Escrever texto"><i class='bx bx-font'></i></button>
+            <span class="sep"></span>
+            <button class="swatch active" data-ink="#2f1b1a" style="--c:#2f1b1a" title="Marrom"></button>
+            <button class="swatch" data-ink="#640017" style="--c:#640017" title="Vinho"></button>
+            <button class="swatch" data-ink="#5a5e27" style="--c:#5a5e27" title="Oliva"></button>
+            <span class="sep"></span>
+            <button id="note-color" title="Trocar cor do papel"><i class='bx bx-palette'></i></button>
+            <button id="note-clear" title="Limpar"><i class='bx bx-trash'></i></button>
+          </div>
+
+          <div class="postit" id="postit">
+            <canvas id="note-canvas" width="320" height="320"></canvas>
+            <textarea id="note-text" maxlength="140" placeholder="Escreva aqui..."></textarea>
+          </div>
+
+          <input id="note-name" type="text" maxlength="24" placeholder="Seu nome (opcional)" />
+          <button class="btn btn-primary magnetic" id="note-stick">Colar no mural 📌</button>
+        </div>
+
+        <div class="board" id="board">
+          <p class="board-empty" id="board-empty">O mural está vazio. Seja a primeira pessoa a deixar um recado!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title reveal">Vamos <span class="accent">conversar?</span></h2>
+      <p class="section-sub reveal">Estou aberta a novas oportunidades e conversas sobre dados, análise e desenvolvimento de software.</p>
+      <div class="contact-actions reveal">
+        <a class="btn btn-primary magnetic" href="mailto:anajuliaconcesilva@gmail.com?subject=Contato%20Portf%C3%B3lio">anajuliaconcesilva@gmail.com</a>
+        <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/ana-conceicao-silva2007/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/anajuconcesilva" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <footer class="footer">© 2026 Ana Júlia Conceição Silva · Campinas, SP</footer>
+    </section>
+  </main>
+
+  <!-- Scripts: um arquivo por responsabilidade -->
+  <script src="js/threads.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/typing.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/wall.js"></script>
 </body>
 </html>
