@@ -1,0 +1,22 @@
+/* ===== Formação ===== */
+.education-grid {
+  max-width: 110rem;
+  margin: 5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.4rem;
+}
+
+.edu-card {
+  padding: 3rem;
+  background: linear-gradient(160deg, rgba(100, 0, 23, 0.55), rgba(38, 21, 20, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.edu-card i { font-size: 3.8rem; color: var(--wine-bright); margin-bottom: 1rem; display: block; transition: transform 0.5s var(--ease); }
+.edu-card:hover i { transform: rotate(-12deg) scale(1.2); }
+.edu-card h3 { font-family: var(--font-title); font-size: 2.2rem; line-height: 1.25; color: var(--cream); margin-bottom: 0.6rem; }
+.edu-card .sub { font-family: var(--font-mono); font-size: 1.3rem; color: var(--olive-light); margin-bottom: 1rem; }
+.edu-card p { font-size: 1.5rem; }
+
+@media (max-width: 800px) { .education-grid { grid-template-columns: 1fr; } }

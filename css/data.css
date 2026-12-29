@@ -1,0 +1,45 @@
+/* ===== Dashboard de dados ===== */
+.dash {
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 2.6rem;
+  background: linear-gradient(160deg, rgba(38, 21, 20, 0.95), rgba(29, 16, 16, 0.95));
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 0 60px rgba(100, 0, 23, 0.25);
+}
+
+.dash-tabs { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.dash-tab {
+  padding: 0.8rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  transition: all 0.35s var(--ease);
+}
+.dash-tab:hover { border-color: var(--wine-bright); transform: translateY(-3px); box-shadow: 0 0 22px rgba(194, 48, 77, 0.4); }
+.dash-tab.active { background: var(--wine); border-color: var(--wine-bright); color: var(--cream); box-shadow: 0 0 26px rgba(194, 48, 77, 0.55); }
+
+.dash-body { position: relative; }
+#chart { width: 100%; height: auto; display: block; }
+
+.dash-tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--cream);
+  background: var(--wine);
+  border: 1px solid var(--wine-bright);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(194, 48, 77, 0.6);
+  opacity: 0;
+  transform: translate(-50%, -130%);
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.dash-tooltip.show { opacity: 1; }
+
+.dash-note { margin-top: 1.4rem; font-size: 1.2rem; opacity: 0.6; text-align: center; }

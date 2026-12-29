@@ -1,0 +1,142 @@
+/* ===== Início ===== */
+.home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 5rem;
+  padding-top: 12rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--olive-light);
+  margin-bottom: 1.4rem;
+}
+
+.home h1 {
+  font-family: var(--font-title);
+  font-size: clamp(4.4rem, 7.4vw, 8.4rem);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--cream);
+}
+.home h1 .accent { display: block; font-size: 1em; margin-top: 0.4rem; animation: neon 4s ease-in-out infinite; }
+
+@keyframes neon {
+  0%, 100% { text-shadow: 0 0 14px rgba(194, 48, 77, 0.5); }
+  50% { text-shadow: 0 0 34px rgba(194, 48, 77, 0.95), 0 0 70px rgba(194, 48, 77, 0.45); }
+}
+
+.typing {
+  margin: 2rem 0 1.6rem;
+  font-size: clamp(2rem, 2.6vw, 2.8rem);
+  font-weight: 500;
+  color: var(--cream);
+  min-height: 4rem;
+}
+#typed { color: var(--wine-bright); }
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  background: var(--wine-bright);
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.lead { max-width: 56rem; font-size: 1.7rem; }
+
+.social-icons { display: flex; gap: 1.4rem; margin: 3rem 0 2.6rem; }
+.social-icons a {
+  width: 4.8rem;
+  height: 4.8rem;
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  color: var(--cream);
+  border: 1px solid var(--wine-bright);
+  border-radius: 50%;
+  transition: transform 0.35s var(--ease), background 0.35s, box-shadow 0.35s;
+}
+.social-icons a:hover {
+  background: var(--wine);
+  transform: translateY(-6px) rotate(8deg) scale(1.12);
+  box-shadow: 0 0 28px var(--wine-bright);
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+
+/* Foto em formato de arco, com renda girando e chips flutuando */
+.home-img { display: grid; place-items: center; }
+.photo-frame { position: relative; width: min(100%, 38rem); aspect-ratio: 4 / 5; }
+.photo-frame img {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 999px 999px 28px 28px;
+  border: 1px solid rgba(239, 239, 201, 0.35);
+  box-shadow: 0 0 40px rgba(194, 48, 77, 0.35);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.photo-frame:hover img { transform: scale(1.03) rotate(-1deg); box-shadow: 0 0 40px rgba(194, 48, 77, 0.7), 0 0 120px rgba(194, 48, 77, 0.35); }
+
+.lace-ring {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  color: var(--wine-bright);
+  opacity: 0.55;
+  animation: spin 50s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.chip {
+  position: absolute;
+  padding: 0.7rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--cream);
+  background: rgba(47, 27, 26, 0.85);
+  border: 1px solid var(--wine-bright);
+  border-radius: 99px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(194, 48, 77, 0.35);
+  animation: float 6s ease-in-out infinite;
+}
+.chip-1 { top: 8%; left: -8%; }
+.chip-2 { top: 30%; right: -10%; animation-delay: -1.5s; }
+.chip-3 { bottom: 26%; left: -12%; animation-delay: -3s; }
+.chip-4 { bottom: 6%; right: -4%; animation-delay: -4.5s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--cream-dim);
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+@media (max-width: 900px) {
+  .home { grid-template-columns: 1fr; text-align: center; }
+  .lead { margin-inline: auto; }
+  .social-icons, .hero-actions { justify-content: center; }
+  .home-img { order: -1; }
+  .photo-frame { width: min(70%, 28rem); }
+  .chip { font-size: 1.1rem; padding: 0.5rem 1.1rem; }
+}
