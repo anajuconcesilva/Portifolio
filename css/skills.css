@@ -1,0 +1,23 @@
+/* ===== Habilidades ===== */
+.skills-groups { max-width: 110rem; margin: 5rem auto 0; display: grid; gap: 5rem; }
+.skill-group h3 {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--olive-light);
+  margin-bottom: 2rem;
+}
+.skill-group h3::before { content: "// "; color: var(--wine-bright); }
+
+.skills-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.8rem; }
+
+.skill-box {
+  padding: 2.8rem 1.6rem;
+  text-align: center;
+  background: rgba(38, 21, 20, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.skill-box i { display: block; font-size: 4.2rem; color: var(--wine-bright); margin-bottom: 1rem; transition: transform 0.5s var(--ease), color 0.3s, text-shadow 0.3s; }
+.skill-box:hover i { transform: translateY(-6px) scale(1.2) rotate(-8deg); color: var(--cream); text-shadow: 0 0 22px var(--wine-bright); }
+.skill-box h4 { font-size: 1.5rem; font-weight: 500; color: var(--cream); }

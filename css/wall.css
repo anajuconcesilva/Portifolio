@@ -1,0 +1,166 @@
+/* ===== Mural de post-its ===== */
+.wall-layout {
+  max-width: 112rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 36rem 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.note-maker { display: flex; flex-direction: column; gap: 1.4rem; }
+
+.note-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: rgba(38, 21, 20, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.note-tools button:not(.swatch) {
+  width: 3.8rem;
+  height: 3.8rem;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  border-radius: 10px;
+  transition: background 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.note-tools button:not(.swatch):hover { background: rgba(194, 48, 77, 0.25); transform: translateY(-3px); }
+.note-tools .mode.active { background: var(--wine); box-shadow: 0 0 16px rgba(194, 48, 77, 0.6); }
+.note-tools .sep { width: 1px; height: 2.4rem; background: var(--line); margin: 0 0.4rem; }
+.swatch {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid rgba(239, 239, 201, 0.35);
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+.swatch:hover { transform: scale(1.25); }
+.swatch.active { border-color: var(--cream); box-shadow: 0 0 12px var(--c); transform: scale(1.2); }
+
+/* O post-it */
+.postit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #efefc9;
+  border-radius: 4px 4px 4px 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 -22px 30px rgba(47, 27, 26, 0.12);
+  transform: rotate(-1.5deg);
+  transition: transform 0.4s var(--ease), background 0.4s;
+}
+.postit:hover { transform: rotate(0deg) scale(1.02); }
+.postit::before {
+  content: "";
+  position: absolute;
+  top: -1.2rem;
+  left: 50%;
+  width: 9rem;
+  height: 2.6rem;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(194, 48, 77, 0.55);
+  backdrop-filter: blur(2px);
+}
+.postit canvas,
+.postit textarea { position: absolute; inset: 0; width: 100%; height: 100%; }
+.postit canvas { touch-action: none; z-index: 2; }
+.postit textarea {
+  z-index: 1;
+  padding: 2.4rem 2.2rem;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  pointer-events: none;
+}
+.postit.text-mode textarea { z-index: 3; pointer-events: auto; }
+.postit.text-mode canvas { pointer-events: none; }
+
+.note-maker input {
+  padding: 1.1rem 1.6rem;
+  font: inherit;
+  font-size: 1.4rem;
+  color: var(--cream);
+  background: rgba(38, 21, 20, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: 0;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.note-maker input:focus { border-color: var(--wine-bright); box-shadow: 0 0 20px rgba(194, 48, 77, 0.4); }
+.note-maker .btn { justify-content: center; }
+
+/* O mural */
+.board {
+  position: relative;
+  min-height: 46rem;
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 2.6rem;
+  align-content: start;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(194, 48, 77, 0.1), transparent 50%),
+    linear-gradient(160deg, rgba(47, 27, 26, 0.9), rgba(29, 16, 16, 0.95));
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+.board-empty { grid-column: 1 / -1; align-self: center; text-align: center; font-family: var(--font-hand); font-size: 2.4rem; opacity: 0.6; }
+
+.stuck {
+  position: relative;
+  animation: stick 0.7s var(--ease) both;
+  transform: rotate(var(--rot));
+  transition: transform 0.35s var(--ease), z-index 0s;
+}
+.stuck img { width: 100%; border-radius: 3px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); }
+.stuck::before {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-left: -0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8aa0, var(--wine-bright) 60%, var(--wine));
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+.stuck:hover { transform: rotate(0deg) scale(1.12); z-index: 5; }
+.stuck .del {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  color: var(--cream);
+  background: var(--wine);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.25s;
+  z-index: 3;
+}
+.stuck:hover .del { opacity: 1; }
+
+@keyframes stick {
+  0% { transform: translateY(-60px) scale(1.5) rotate(var(--rot)); opacity: 0; }
+  60% { transform: translateY(4px) scale(0.96) rotate(var(--rot)); opacity: 1; }
+  100% { transform: rotate(var(--rot)); opacity: 1; }
+}
+
+@media (max-width: 900px) { .wall-layout { grid-template-columns: 1fr; } .note-maker { max-width: 36rem; margin: 0 auto; width: 100%; } }

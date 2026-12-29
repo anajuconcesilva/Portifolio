@@ -1,0 +1,87 @@
+/* ===== Cabeçalho e navegação ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.8rem 6%;
+  background: rgba(29, 16, 16, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  transition: transform 0.4s var(--ease);
+}
+.logo span { font-style: italic; font-weight: 400; color: var(--wine-bright); text-shadow: 0 0 14px rgba(194, 48, 77, 0.7); }
+.logo:hover { transform: scale(1.06) rotate(-1.5deg); }
+
+.navbar { display: flex; gap: 2.8rem; }
+.navbar a {
+  position: relative;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cream-dim);
+  padding: 0.4rem 0;
+  transition: color 0.3s, transform 0.3s var(--ease), text-shadow 0.3s;
+}
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--wine-bright), var(--cream));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+.navbar a:hover,
+.navbar a.active { color: var(--cream); text-shadow: 0 0 14px var(--wine-bright); transform: translateY(-2px); }
+.navbar a:hover::after,
+.navbar a.active::after { transform: scaleX(1); transform-origin: left; }
+
+#menu-icon { display: none; font-size: 3.6rem; color: var(--wine-bright); }
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, var(--olive-light), var(--wine-bright), var(--cream));
+  box-shadow: 0 0 10px var(--wine-bright);
+}
+
+@media (max-width: 1100px) {
+  #menu-icon { display: block; }
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 6% 2rem;
+    background: rgba(29, 16, 16, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s, transform 0.35s var(--ease);
+  }
+  .navbar.open { opacity: 1; transform: none; pointer-events: auto; }
+  .navbar a { padding: 1.2rem 0; font-size: 1.6rem; }
+}
